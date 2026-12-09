@@ -6,17 +6,7 @@
 
 ## 系统架构
 
-```mermaid
-graph LR
-    A[Content Script<br>文本采样/叶子块提取/队列/注入] -->|browser.runtime.sendMessage<br>listener 返回 Promise| B[Background Service Worker<br>跨域请求中转]
-    B -->|POST /api/chat| C[Ollama 本地<br>qwen2.5:3b]
-    B -.->|POST /chat/completions 可选| D[OpenAI 兼容云端]
-    C --> B
-    D -.-> B
-    B -->|译文| A
-    A -->|appendChild inline span| E[双语对照排版]
-    F[storage.local<br>开关/配置] -->|onChanged 清缓存| B
-```
+![系统架构示意图](docs/diagrams/diagram-1.png)
 
 触发方式：**打开英文页自动全文翻译**（非划词选区）。Content Script 在 `document_idle` 采样页面文本，判定为英文页即启动，并用 MutationObserver 持续接管动态新增内容。
 
