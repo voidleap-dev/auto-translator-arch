@@ -6,7 +6,7 @@
 
 ## 系统架构
 
-![系统架构示意图](docs/diagrams/diagram-1.png)
+<a href="docs/diagrams/diagram-1.png"><img src="docs/diagrams/diagram-1.png" alt="系统架构示意图" width="740"></a>
 
 触发方式：**打开英文页自动全文翻译**（非划词选区）。Content Script 在 `document_idle` 采样页面文本，判定为英文页即启动，并用 MutationObserver 持续接管动态新增内容。
 
